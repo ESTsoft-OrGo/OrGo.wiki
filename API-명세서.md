@@ -3,16 +3,15 @@
 
 # 목차
 
-- [User](https://github.com/ESTsoft-OrGo/OrGo/wiki/_new#user)
-- [Follow, Unfollow](https://github.com/ESTsoft-OrGo/OrGo/wiki/_new#follow-unfollow)
-- [Post](https://github.com/ESTsoft-OrGo/OrGo/wiki/_new#post)
-- [Like, Unlike](https://github.com/ESTsoft-OrGo/OrGo/wiki/_new#like-unlike)
-- [Comment](https://github.com/ESTsoft-OrGo/OrGo/wiki/_new#comment)
-
-- [Study](https://github.com/ESTsoft-OrGo/OrGo/wiki/_new#study)
-- [Tag](https://github.com/ESTsoft-OrGo/OrGo/wiki/_new#tag)
-- [Notify](https://github.com/ESTsoft-OrGo/OrGo/wiki/_new#notify)
-- [Chat](https://github.com/ESTsoft-OrGo/OrGo/wiki/_new#chat)
+- [User](#User)
+- [Follow, Unfollow](#follow-unfollow)
+- [Post](#post)
+- [Like, Unlike](#like-unlike)
+- [Comment](#comment)
+- [Study](#study)
+- [Tag](#tag)
+- [Notify](#notify)
+- [Chat](#chat)
 
 ## User
 
