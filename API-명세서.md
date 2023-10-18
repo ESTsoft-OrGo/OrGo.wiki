@@ -71,7 +71,46 @@
             ]
         }
         ```
+- 이메일 OTP
+    - API: /user/otp/
+    
+    ```
+    POST /user/join/
+    ```
+    
+    - **Request**
+    
+    ```json
+    // header
+    {
+      	"Content-type": "application/json"
+    }
+    
+    // body
+    {
+    	  "data": {
+    		  "email": String,
+      	}
+    }
+    ```
+    
+    - **Response**
+        - Success
         
+        ```json
+        {
+            "message": "인증 번호 생성",
+            "otp": String
+        }
+        ```
+        
+        - Fail
+        
+        ```json
+        {
+            "message": "이메일 주소를 입력하세요."
+        }
+        ```
 - 로그인
     - API: /user/login/email/
     
@@ -1318,7 +1357,173 @@
                 "message": "이미 삭제된 채팅방 입니다.",
             }
             ```
+- 채팅 차단
+    - API: /chat/blacklist/add/
+    
+    ```
+    POST /chat/blacklist/add/
+    ```
+    
+    - **Request**
+        
+        ```json
+        // header
+        {
+          	"Content-type": "application/json",
+        		"Authorization": "Bearer ${access}",
+        }
+        
+        // body
+        {
+        	  "data": {
+        		  "target": Int,
+        		}
+        }
+        ```
+        
+    - **Response**
+        - Success
             
+            ```json
+            {
+                "message": "해당 유저를 차단하였습니다.",
+            }
+            ```
+            
+    - **Response**
+        - fail
+            
+            ```json
+            {
+                "message": "이미 차단한 유저입니다.",
+            }
+            ```
+
+- 채팅 차단 해제
+    - API: /chat/blacklist/del/
+    
+    ```
+    DELETE /chat/blacklist/del/
+    ```
+    
+    - **Request**
+        
+        ```json
+        // header
+        {
+          	"Content-type": "application/json",
+        		"Authorization": "Bearer ${access}",
+        }
+        
+        // body
+        {
+        	  "data": {
+        		  "target": Int,
+        		}
+        }
+        ```
+        
+    - **Response**
+        - Success
+            
+            ```json
+            {
+                "message": "차단이 해제되었습니다.",
+            }
+            ```
+            
+    - **Response**
+        - fail
+            
+            ```json
+            {
+                "message": "이미 해제된 유저입니다.",
+            }
+            ```
+- 스터디 채팅방 입장
+    - API: /chat/studychatjoin/
+    
+    ```
+    POST /chat/studychatjoin/
+    ```
+    
+    - **Request**
+        
+        ```json
+        // header
+        {
+          	"Content-type": "application/json",
+        		"Authorization": "Bearer ${access}",
+        }
+        
+        // body
+        {
+        	  "data": {
+        		  "target": Int,
+        		}
+        }
+        ```
+        
+    - **Response**
+        - Success
+            
+            ```json
+            {
+                "message": "단체 채팅방에 참가하였습니다.",
+            }
+            ```
+            
+    - **Response**
+        - fail
+            
+            ```json
+            {
+                "message": "존재하지 않는 채팅방입니다.",
+            }
+            ```
+            
+- 스터디 채팅방 나가
+    - API: /chat/studychatleave/
+    
+    ```
+    DELETE /chat/studychatleave/
+    ```
+    
+    - **Request**
+        
+        ```json
+        // header
+        {
+          	"Content-type": "application/json",
+        		"Authorization": "Bearer ${access}",
+        }
+        
+        // body
+        {
+        	  "data": {
+        		  "group_chat_id": Int,
+        		}
+        }
+        ```
+        
+    - **Response**
+        - Success
+            
+            ```json
+            {
+                "message": "단체 채팅방을 떠났습니다.",
+            }
+            ```
+            
+    - **Response**
+        - fail
+            
+            ```json
+            {
+                "message": "단체 채팅방을 찾을 수 없거나 소속되어 있지 않습니다.",
+            }
+            ```
+
 - 생성된 채팅방 목록
     - API: /chat/
     
