@@ -131,7 +131,7 @@
     - API: /user/profile/
     
     ```
-    POST /user/profile/
+    GET /user/profile/
     ```
     
     - **Request**
@@ -171,7 +171,7 @@
     - API: /user/profile/update/
     
     ```
-    POST /user/profile/update/
+    PUT /user/profile/update/
     ```
     
     - **Request**
@@ -211,7 +211,7 @@
     - API: /user/profile/change-password/
     
     ```
-    POST /user/profile/change-password/
+    PUT /user/profile/change-password/
     ```
     
     - **Request**
@@ -253,7 +253,7 @@
     - API: /user/profile/delete/
     
     ```
-    POST /user/profile/delete/
+    DELETE /user/profile/delete/
     ```
     
     - **Request**
@@ -291,7 +291,7 @@
     - API: /user/follow/
         
         ```markdown
-        USER /user/follow/
+        POST /user/follow/
         ```
         
     - Request
@@ -326,7 +326,7 @@
     - API: /user/follow/
         
         ```markdown
-        USER /user/follow/
+        POST /user/follow/
         ```
         
     - Request
@@ -360,11 +360,11 @@
 
 ## Post
 
-- 글 목록
+- 게시글 목록
     - API: /post/
         
         ```
-        POST /post/
+        GET /post/
         ```
         
     - **Request**
@@ -390,11 +390,11 @@
             }
             ```
             
-- 최신 글 목록
+- 인기 게시물 목록
     - API: /post/recent/
         
         ```
-        POST /post/recent/
+        GET /post/recommended/
         ```
         
     - **Request**
@@ -416,11 +416,11 @@
             
             ```json
             {
-                "recent_posts": [Object]
+                "recommended_posts": [Object]
             }
             ```
             
-- 글 작성
+- 게시글 작성
     - API: /post/write/
         
         ```
@@ -456,11 +456,11 @@
             }
             ```
             
-- 글 수정
+- 게시글 수정
     - API: /post/edit/<int:pk>
         
         ```
-        POST /post/edit/<int:pk>
+        PUT /post/edit/<int:pk>
         ```
         
     - **Request**
@@ -492,11 +492,11 @@
             ```
             
         
-- 글 삭제
+- 게시글 삭제
     - API: /post/delete/<int:pk>
         
         ```
-        POST /post/delete/<int:pk>
+        DELETE /post/delete/<int:pk>
         ```
         
     - **Request**
@@ -525,11 +525,11 @@
             ```
             
         
-- 뷰
+- 게시글 상세보기
     - API: /post/view/<int:pk>
         
         ```
-        POST /post/view/<int:pk>
+        GET /post/view/<int:pk>
         ```
         
     - **Request**
@@ -560,7 +560,7 @@
             ```
             
     
-- 검색
+- 게시글 검색
     - API: /post/search/
         
         ```
@@ -649,7 +649,7 @@
     - API: /post/unlike/
     
     ```
-    POST /post/unlike/
+    DELETE /post/unlike/
     ```
     
     - **Request**
@@ -728,7 +728,7 @@
     - API: /post/comment/delete/
     
     ```
-    POST /post/comment/delete/
+    DELETE /post/comment/delete/
     ```
     
     - **Request**
@@ -806,7 +806,7 @@
     - API: /study/
         
         ```
-        POST /study/
+        GET /study/?page=<int:page>/
         ```
         
     - **Request**
@@ -882,7 +882,7 @@
     - API: /study/edit/
         
         ```
-        POST /study/edit/
+        PUT /study/edit/
         ```
         
     - **Request**
@@ -936,7 +936,7 @@
     - API: /study/delete/
         
         ```
-        POST /study/delete/
+        DELETE /study/delete/
         ```
         
         - **Request**
@@ -971,7 +971,7 @@
         - **Request**
             
             ```
-            POST /study/detail/
+            GET /study/detail/
             ```
             
             ```json
@@ -1055,7 +1055,7 @@
     - API: /study/cancel/
     
     ```
-    POST /study/cancel/
+    DELETE /study/cancel/
     ```
     
     - **Request**
@@ -1142,7 +1142,7 @@
     - API: /study/tag/delete/
     
     ```
-    POST /study/tag/delete/
+    DELETE /study/tag/delete/
     ```
     
     - **Request**
@@ -1179,7 +1179,7 @@
     - API: /notify/
     
     ```
-    POST /notify/
+    GET /notify/
     ```
     
     - **Request**
@@ -1210,7 +1210,7 @@
         ```
         
 - 알림 받을 준비
-    - API: ws:/notify/user_id/
+    - API: /notify/user_id/
     
     ```
     WS /notify/<str:user_id>
@@ -1281,7 +1281,7 @@
     - API: /chat/delete/
     
     ```
-    POST /chat/delete/
+    DELETE /chat/delete/
     ```
     
     - **Request**
@@ -1323,7 +1323,7 @@
     - API: /chat/
     
     ```
-    POST /chat/
+    GET /chat/
     ```
     
     - **Request**
@@ -1349,7 +1349,7 @@
     - API: /chat/following/
     
     ```
-    POST /chat/following/
+    GET /chat/following/
     ```
     
     - **Request**
@@ -1372,7 +1372,7 @@
             ```
             
 - 채팅방 입장
-    - API: ws:/chat/${title}/
+    - API: /chat/<str:room_name>/
     
     ```
     WS /chat/<str:room_name>/
@@ -1399,7 +1399,7 @@
             ```
             
 - 메시지 보내기
-    - API: ws:/chat/${title}/
+    - API: /chat/<str:room_name>/
     
     ```
     WS /chat/<str:room_name>/
