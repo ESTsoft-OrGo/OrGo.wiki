@@ -57,13 +57,8 @@
         ```
         
         - Fail
-        
-        ```json
-        {
-            "detail": "메소드(Method) \"GET\"는 허용되지 않습니다."
-        }
-        ```
-        
+       
+       
         ```json
         {
             "password": [
