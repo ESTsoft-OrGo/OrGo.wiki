@@ -58,7 +58,6 @@
         
         - Fail
        
-       
         ```json
         {
             "password": [
@@ -174,7 +173,7 @@
     // header
     {
       	"Content-type": "application/json",
-    		"Authorization": "Bearer ${access}",
+    	"Authorization": "Bearer ${access}",
     }
     ```
     
